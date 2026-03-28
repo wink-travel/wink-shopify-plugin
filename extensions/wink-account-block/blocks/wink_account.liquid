@@ -1,0 +1,71 @@
+{% comment %}
+  Wink Travel — Account Block
+  ───────────────────────────
+  Renders the Wink guest account / profile management widget.
+  Typically placed on an account page.
+  Requires the Wink App Embed block to be enabled.
+{% endcomment %}
+
+<wink-account
+  {% if block.settings.show_bookings %}
+    show-bookings
+  {% endif %}
+  {% if block.settings.show_wishlist %}
+    show-wishlist
+  {% endif %}
+  {{ block.shopify_attributes }}
+></wink-account>
+
+<style>
+  wink-account {
+    display: block;
+    width: 100%;
+    min-height: {{ block.settings.min_height }}px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Wink Account",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bookings",
+      "label": "Show bookings tab",
+      "default": true,
+      "info": "Display the guest's booking history."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show wishlist tab",
+      "default": true,
+      "info": "Display the guest's saved / wishlisted properties."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 300,
+      "max": 1200,
+      "step": 50,
+      "default": 600
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wink Account",
+      "settings": {
+        "show_bookings": true,
+        "show_wishlist": true,
+        "min_height": 600
+      }
+    }
+  ]
+}
+{% endschema %}

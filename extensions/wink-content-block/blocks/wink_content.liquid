@@ -1,0 +1,83 @@
+{% comment %}
+  Wink Travel — Content Loader Block
+  ────────────────────────────────────
+  Renders a Wink inventory layout selected by the merchant.
+  Requires the Wink App Embed block to be enabled so that
+  elements.js and styles.css are loaded in the page <head>.
+{% endcomment %}
+
+{% if block.settings.layout_id != blank %}
+  <wink-content-loader
+    layout="{{ block.settings.layout | escape }}"
+    id="{{ block.settings.layout_id | escape }}"
+    {{ block.shopify_attributes }}
+  ></wink-content-loader>
+{% elsif request.design_mode %}
+  <div style="
+    padding: 1.5rem;
+    background: #f0f4ff;
+    border: 1px dashed #4a6cf7;
+    border-radius: 4px;
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 14px;
+    color: #4a6cf7;
+  ">
+    <strong>Wink Content Loader</strong><br>
+    Select a layout type and enter a Layout ID in the block settings.
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Wink Content Loader",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "layout",
+      "label": "Layout Type",
+      "placeholder": "e.g. HOTEL, VILLA, ACTIVITY",
+      "info": "The Wink inventory layout type identifier."
+    },
+    {
+      "type": "text",
+      "id": "layout_id",
+      "label": "Layout ID",
+      "placeholder": "e.g. layout-abc123",
+      "info": "The unique identifier of the Wink inventory layout to display."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 200,
+      "max": 1200,
+      "step": 50,
+      "default": 400
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wink Content Loader",
+      "settings": {
+        "layout": "",
+        "layout_id": "",
+        "min_height": 400
+      }
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  wink-content-loader {
+    display: block;
+    min-height: {{ block.settings.min_height }}px;
+    width: 100%;
+  }
+</style>

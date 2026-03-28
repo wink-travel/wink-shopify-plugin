@@ -1,0 +1,29 @@
+name = "Wink Travel"
+client_id = "YOUR_SHOPIFY_APP_CLIENT_ID"
+application_url = "https://YOUR_APP_URL"
+embedded = true
+
+[access_scopes]
+scopes = "write_themes,read_themes"
+
+[auth]
+redirect_urls = [
+  "https://YOUR_APP_URL/auth/callback",
+  "https://YOUR_APP_URL/auth/shopify/callback",
+  "https://YOUR_APP_URL/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-10"
+
+[pos]
+embedded = false
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = ""
+
+[app_proxy]
+url = "https://YOUR_APP_URL/api"
+subpath = "wink"
+prefix = "apps"

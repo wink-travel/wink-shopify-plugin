@@ -1,0 +1,69 @@
+{% comment %}
+  Wink Travel — Itinerary Block
+  ─────────────────────────────
+  Renders a Wink travel itinerary / day-by-day plan widget.
+  Requires the Wink App Embed block to be enabled.
+{% endcomment %}
+
+<wink-itinerary
+  {% if block.settings.itinerary_id != blank %}
+    itinerary-id="{{ block.settings.itinerary_id | escape }}"
+  {% endif %}
+  {% if block.settings.show_map %}
+    show-map
+  {% endif %}
+  {{ block.shopify_attributes }}
+></wink-itinerary>
+
+<style>
+  wink-itinerary {
+    display: block;
+    width: 100%;
+    min-height: {{ block.settings.min_height }}px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Wink Itinerary",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "itinerary_id",
+      "label": "Itinerary ID",
+      "placeholder": "e.g. itinerary-xyz789",
+      "info": "The unique identifier of the Wink itinerary to display."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "Show map",
+      "default": true,
+      "info": "Display an interactive map alongside the itinerary steps."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 300,
+      "max": 1200,
+      "step": 50,
+      "default": 500
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wink Itinerary",
+      "settings": {
+        "show_map": true,
+        "min_height": 500
+      }
+    }
+  ]
+}
+{% endschema %}

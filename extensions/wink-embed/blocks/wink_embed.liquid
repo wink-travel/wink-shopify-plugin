@@ -1,0 +1,95 @@
+{% comment %}
+  Wink Travel — App Embed Block
+  ─────────────────────────────
+  This block is the preferred way to activate Wink Travel web components.
+  When enabled in the theme customizer it:
+    1. Injects the Wink elements.js script from the CDN.
+    2. Injects the Wink styles.css stylesheet.
+    3. Renders the <wink-app-loader> custom element which bootstraps
+       the Wink SDK using the shop's Wink Client ID stored in metafields.
+
+  The Client ID is stored as a shop metafield (namespace: wink, key: client_id)
+  by the Remix app when credentials are saved. The secret is NEVER exposed here.
+{% endcomment %}
+
+{% if block.settings.enable_wink %}
+  {% assign wink_base_url = 'https://elements.wink.travel' %}
+  {% if block.settings.environment == 'staging' %}
+    {% assign wink_base_url = 'https://staging-elements.wink.travel' %}
+  {% endif %}
+
+  {% assign wink_client_id = shop.metafields.wink.client_id %}
+
+  {% if wink_client_id != blank %}
+    <link
+      rel="stylesheet"
+      href="{{ wink_base_url }}/styles.css"
+      crossorigin="anonymous"
+    >
+
+    <script
+      type="module"
+      src="{{ wink_base_url }}/elements.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <wink-app-loader
+      client-id="{{ wink_client_id | escape }}"
+      environment="{{ block.settings.environment | escape }}"
+      {{ block.shopify_attributes }}
+    ></wink-app-loader>
+  {% else %}
+    {% comment %}
+      Client ID is not configured. Prompt the merchant to set up the app.
+      This message is only visible in the theme editor preview.
+    {% endcomment %}
+    {% if request.design_mode %}
+      <div style="
+        padding: 1rem;
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 4px;
+        font-family: sans-serif;
+        font-size: 14px;
+        color: #856404;
+      ">
+        <strong>Wink Travel:</strong> Client ID not configured.
+        Please open the Wink app and save your API credentials first.
+      </div>
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Wink App Embed",
+  "target": "body",
+  "javascript": "wink.js",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_wink",
+      "label": "Enable Wink Travel",
+      "default": true,
+      "info": "Uncheck to temporarily disable Wink components without removing the block."
+    },
+    {
+      "type": "select",
+      "id": "environment",
+      "label": "Environment",
+      "default": "production",
+      "options": [
+        {
+          "value": "production",
+          "label": "Production"
+        },
+        {
+          "value": "staging",
+          "label": "Staging"
+        }
+      ],
+      "info": "Use Production for live stores. Staging is for testing only."
+    }
+  ]
+}
+{% endschema %}

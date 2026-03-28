@@ -1,0 +1,6 @@
+api_version = "2024-10"
+
+[[extensions]]
+type = "theme"
+name = "Wink Itinerary Block"
+handle = "wink-itinerary-block"

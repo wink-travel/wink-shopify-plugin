@@ -1,0 +1,69 @@
+{% comment %}
+  Wink Travel — Cart Block
+  ────────────────────────
+  Renders the Wink booking cart / checkout widget.
+  Typically placed on the cart or checkout page.
+  Requires the Wink App Embed block to be enabled.
+{% endcomment %}
+
+<wink-cart
+  {% if block.settings.show_summary %}
+    show-summary
+  {% endif %}
+  {% if block.settings.redirect_url != blank %}
+    redirect-url="{{ block.settings.redirect_url | escape }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+></wink-cart>
+
+<style>
+  wink-cart {
+    display: block;
+    width: 100%;
+    min-height: {{ block.settings.min_height }}px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Wink Cart",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "Show booking summary",
+      "default": true,
+      "info": "Display a price and booking summary alongside the cart."
+    },
+    {
+      "type": "url",
+      "id": "redirect_url",
+      "label": "Post-checkout redirect URL",
+      "info": "Where to send the guest after a successful Wink booking. Leave blank to use the default confirmation page."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 300,
+      "max": 1200,
+      "step": 50,
+      "default": 500
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wink Cart",
+      "settings": {
+        "show_summary": true,
+        "min_height": 500
+      }
+    }
+  ]
+}
+{% endschema %}

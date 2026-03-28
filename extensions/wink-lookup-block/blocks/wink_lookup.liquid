@@ -1,0 +1,67 @@
+{% comment %}
+  Wink Travel — Lookup Block
+  ──────────────────────────
+  Renders the Wink property / inventory lookup widget.
+  Requires the Wink App Embed block to be enabled.
+{% endcomment %}
+
+<wink-lookup
+  {% if block.settings.placeholder != blank %}
+    placeholder="{{ block.settings.placeholder | escape }}"
+  {% endif %}
+  {% if block.settings.layout != blank %}
+    layout="{{ block.settings.layout | escape }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+></wink-lookup>
+
+<style>
+  wink-lookup {
+    display: block;
+    width: 100%;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Wink Lookup",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Search placeholder text",
+      "default": "Search hotels, villas, activities…",
+      "info": "Placeholder text shown inside the lookup input."
+    },
+    {
+      "type": "text",
+      "id": "layout",
+      "label": "Results Layout Type",
+      "placeholder": "e.g. HOTEL",
+      "info": "Optional: restrict results to a specific Wink inventory layout type."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 100,
+      "max": 800,
+      "step": 50,
+      "default": 200
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wink Lookup",
+      "settings": {
+        "placeholder": "Search hotels, villas, activities…"
+      }
+    }
+  ]
+}
+{% endschema %}

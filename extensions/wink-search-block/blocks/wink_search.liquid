@@ -1,0 +1,79 @@
+{% comment %}
+  Wink Travel — Search Block
+  ──────────────────────────
+  Renders the Wink advanced search / availability widget.
+  Requires the Wink App Embed block to be enabled.
+{% endcomment %}
+
+<wink-search
+  {% if block.settings.layout_id != blank %}
+    layout-id="{{ block.settings.layout_id | escape }}"
+  {% endif %}
+  {% if block.settings.layout != blank %}
+    layout="{{ block.settings.layout | escape }}"
+  {% endif %}
+  {% if block.settings.show_filters %}
+    show-filters
+  {% endif %}
+  {{ block.shopify_attributes }}
+></wink-search>
+
+<style>
+  wink-search {
+    display: block;
+    width: 100%;
+    min-height: {{ block.settings.min_height }}px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Wink Search",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "layout",
+      "label": "Layout Type",
+      "placeholder": "e.g. HOTEL",
+      "info": "The Wink inventory layout type to search within."
+    },
+    {
+      "type": "text",
+      "id": "layout_id",
+      "label": "Layout ID",
+      "placeholder": "e.g. layout-abc123",
+      "info": "Optional: restrict search results to a specific layout."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filter panel",
+      "default": true,
+      "info": "Display the filter sidebar alongside search results."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 300,
+      "max": 1200,
+      "step": 50,
+      "default": 500
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wink Search",
+      "settings": {
+        "show_filters": true,
+        "min_height": 500
+      }
+    }
+  ]
+}
+{% endschema %}

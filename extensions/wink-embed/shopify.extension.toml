@@ -1,0 +1,28 @@
+api_version = "2024-10"
+
+[[extensions]]
+type = "app_proxy"
+name = "Wink App Embed"
+handle = "wink-embed"
+target = "body_end"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+  key = "environment"
+  type = "select"
+  name = "Wink Environment"
+  info = "Choose Production for live stores, Staging for testing."
+  default_value = "production"
+    [[extensions.settings.fields.options]]
+    value = "production"
+    label = "Production (elements.wink.travel)"
+    [[extensions.settings.fields.options]]
+    value = "staging"
+    label = "Staging (staging-elements.wink.travel)"
+
+  [[extensions.settings.fields]]
+  key = "enable_wink"
+  type = "boolean"
+  name = "Enable Wink Travel"
+  info = "Enable or disable Wink Travel web component injection."
+  default_value = "true"
